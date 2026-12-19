@@ -379,6 +379,8 @@ class Endpoint implements EndpointInterface
     public const OAUTH2_TOKEN = 'oauth2/token';
     /** POST */
     public const OAUTH2_TOKEN_REVOKE = self::OAUTH2_TOKEN.'/revoke';
+    /** POST */
+    public const OAUTH2_DEVICE_AUTHORIZE = 'oauth2/device/authorize';
 
     /**
      * Social SDK Layer.
