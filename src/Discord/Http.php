@@ -31,7 +31,7 @@ class Http implements HttpInterface
      *
      * @var string
      */
-    public const VERSION = 'v10.9.10';
+    public const VERSION = 'v10.9.11';
 
     /**
      * Current Discord HTTP API version.
