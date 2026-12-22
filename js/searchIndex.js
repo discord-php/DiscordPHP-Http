@@ -976,6 +976,11 @@ Search.appendIndex(
             "summary": "POST",
             "url": "classes/Discord-Http-Endpoint.html#constant_OAUTH2_TOKEN_REVOKE"
         },                {
+            "fqsen": "\\Discord\\Http\\Endpoint\u003A\u003AOAUTH2_DEVICE_AUTHORIZE",
+            "name": "OAUTH2_DEVICE_AUTHORIZE",
+            "summary": "POST",
+            "url": "classes/Discord-Http-Endpoint.html#constant_OAUTH2_DEVICE_AUTHORIZE"
+        },                {
             "fqsen": "\\Discord\\Http\\Endpoint\u003A\u003ALOBBY_MEMBER_ME_INVITES",
             "name": "LOBBY_MEMBER_ME_INVITES",
             "summary": "POST",
