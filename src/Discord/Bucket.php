@@ -61,6 +61,13 @@ class Bucket
     protected $runRequest;
 
     /**
+     * Callback for when nothing is left to remember about the bucket.
+     *
+     * @var callable|null
+     */
+    protected $onIdle;
+
+    /**
      * Whether we are checking the queue.
      *
      * @var bool
@@ -96,16 +103,18 @@ class Bucket
     /**
      * Bucket constructor.
      *
-     * @param string   $name
-     * @param callable $runRequest
+     * @param string        $name
+     * @param callable      $runRequest
+     * @param callable|null $onIdle     Called with the bucket each time it has no requests left and no rate-limit to wait for.
      */
-    public function __construct(string $name, LoopInterface $loop, LoggerInterface $logger, callable $runRequest)
+    public function __construct(string $name, LoopInterface $loop, LoggerInterface $logger, callable $runRequest, ?callable $onIdle = null)
     {
         $this->queue = new SplQueue;
         $this->name = $name;
         $this->loop = $loop;
         $this->logger = $logger;
         $this->runRequest = $runRequest;
+        $this->onIdle = $onIdle;
 
         $this->promiseV3 = str_starts_with(InstalledVersions::getVersion('react/promise'), '3.');
     }
@@ -153,6 +162,11 @@ class Bucket
         // Queue is empty, job done.
         if ($this->queue->isEmpty()) {
             $this->checkerRunning = false;
+
+            // The timer runs until the rate-limit resets, and checks the queue again then.
+            if ($this->onIdle !== null && $this->resetTimer === null) {
+                ($this->onIdle)($this);
+            }
 
             return;
         }
