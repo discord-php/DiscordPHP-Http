@@ -348,6 +348,11 @@ trait HttpTrait
                 $this->checkQueue();
 
                 return $deferred->promise();
+            }, function (Bucket $bucket) use ($key) {
+                // Otherwise every channel, webhook and interaction ever used would keep its bucket.
+                if (($this->buckets[$key] ?? null) === $bucket) {
+                    unset($this->buckets[$key]);
+                }
             });
 
             $this->buckets[$key] = $bucket;
