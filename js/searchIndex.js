@@ -56,6 +56,11 @@ Search.appendIndex(
             "summary": "Callback\u0020for\u0020when\u0020a\u0020request\u0020is\u0020ready.",
             "url": "classes/Discord-Http-Bucket.html#property_runRequest"
         },                {
+            "fqsen": "\\Discord\\Http\\Bucket\u003A\u003A\u0024onIdle",
+            "name": "onIdle",
+            "summary": "Callback\u0020for\u0020when\u0020nothing\u0020is\u0020left\u0020to\u0020remember\u0020about\u0020the\u0020bucket.",
+            "url": "classes/Discord-Http-Bucket.html#property_onIdle"
+        },                {
             "fqsen": "\\Discord\\Http\\Bucket\u003A\u003A\u0024checkerRunning",
             "name": "checkerRunning",
             "summary": "Whether\u0020we\u0020are\u0020checking\u0020the\u0020queue.",
